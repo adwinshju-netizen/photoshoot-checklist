@@ -2,106 +2,433 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Photoshoot Checklist Generator — Wedding, Portrait, Product, Reel</title>
-<meta name="description" content="Free photoshoot checklist generator for photographers. Wedding, portrait, product and reel shoots with rain, night, travel and solo extras. Copy or print in seconds.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Photoshoot Checklist — Never forget gear or shots again</title>
+<meta name="description" content="Free photoshoot checklist generator for photographers. Wedding, portrait, product and reel shoots with rain, night, travel and solo extras. Tick off on your phone, copy or print in seconds.">
+<meta property="og:title" content="Photoshoot Checklist">
+<meta property="og:description" content="Never forget gear, shots, or backups on a shoot again. Free, no sign-up.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  body{font-family:system-ui,-apple-system,sans-serif;margin:0;background:#0f172a;color:#e2e8f0}
-  main{max-width:760px;margin:0 auto;padding:24px 16px 64px}
-  h1{font-size:28px;margin:8px 0 4px} p.sub{color:#94a3b8;margin:0 0 20px}
-  label{display:block;margin:14px 0 6px;font-weight:600}
-  select,input[type=text],input[type=date]{width:100%;padding:12px;border-radius:10px;border:1px solid #334155;background:#1e293b;color:#e2e8f0;font-size:16px;box-sizing:border-box}
-  .extras{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-  .extras label{display:flex;gap:6px;align-items:center;background:#1e293b;border:1px solid #334155;padding:8px 12px;border-radius:999px;margin:0;font-weight:500;cursor:pointer}
-  button{background:#0ea5e9;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;margin:18px 8px 0 0}
-  button.secondary{background:#334155}
-  #out{background:#fff;color:#111;border-radius:14px;padding:20px;margin-top:22px;display:none}
-  #out h2{margin:0 0 4px;font-size:20px} #out h3{margin:16px 0 6px}
-  #out ul{list-style:none;padding:0;margin:0} #out li{padding:5px 0;border-bottom:1px solid #eee}
-  #out li label{display:flex;gap:10px;align-items:center;margin:0;font-weight:400;cursor:pointer}
-  .done{text-decoration:line-through;color:#888}
-  footer{color:#64748b;font-size:13px;margin-top:28px}
-  @media print{body{background:#fff}main>*:not(#out){display:none}#out{display:block!important;box-shadow:none}}
+  :root{
+    --bg:#0b0a08; --bg2:#14110c; --card:#1a1712; --card2:#211d16;
+    --line:rgba(232,197,141,.16); --line2:rgba(255,255,255,.08);
+    --ink:#f5efe4; --muted:#b8ab94; --faint:#8a7d68;
+    --gold:#e8c58d; --gold2:#c99b57; --gold-ink:#241a0c;
+    --cream:#faf6ec; --cream-ink:#221c12;
+    --radius:20px;
+    --shadow:0 24px 60px rgba(0,0,0,.5),0 4px 16px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:
+      radial-gradient(900px 520px at 85% -10%,rgba(232,197,141,.16),transparent 60%),
+      radial-gradient(700px 500px at -15% 30%,rgba(201,155,87,.10),transparent 60%),
+      linear-gradient(180deg,var(--bg2),var(--bg) 420px);
+    min-height:100vh;
+  }
+  body::before{ /* film grain */
+    content:"";position:fixed;inset:0;pointer-events:none;opacity:.05;z-index:1;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+  }
+  main{max-width:880px;margin:0 auto;padding:0 20px 72px;position:relative;z-index:2}
+
+  /* ---------- nav ---------- */
+  nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0 6px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.02em;font-size:15px}
+  .brand .mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+    background:linear-gradient(145deg,#2a2317,#171310);border:1px solid var(--line);color:var(--gold)}
+  .brand small{display:block;font-weight:600;color:var(--faint);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+  .gh{display:inline-flex;align-items:center;gap:8px;color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;
+    border:1px solid var(--line2);padding:9px 15px;border-radius:999px;transition:.25s;background:rgba(255,255,255,.02)}
+  .gh:hover{color:var(--ink);border-color:var(--line);transform:translateY(-1px)}
+
+  /* ---------- hero ---------- */
+  .hero{text-align:center;padding:52px 0 34px;position:relative}
+  .aperture{width:92px;height:92px;margin:0 auto 26px;color:var(--gold);position:relative}
+  .aperture svg{width:100%;height:100%;animation:spin 46s linear infinite}
+  .aperture::after{content:"";position:absolute;inset:-26px;border-radius:50%;
+    background:radial-gradient(circle,rgba(232,197,141,.22),transparent 65%);z-index:-1}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:7px 14px;
+    background:rgba(232,197,141,.06)}
+  h1{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:clamp(40px,8.5vw,68px);line-height:1.04;
+    margin:22px 0 16px;letter-spacing:-.01em}
+  h1 em{font-style:italic;font-weight:500;color:var(--gold)}
+  .sub{color:var(--muted);font-size:clamp(16px,2.6vw,18.5px);line-height:1.65;max-width:600px;margin:0 auto}
+  .chips{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+  .chip{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:#e6dbc4;
+    background:rgba(255,255,255,.035);border:1px solid var(--line2);border-radius:999px;padding:8px 15px}
+  .chip svg{color:var(--gold);flex:none}
+
+  /* ---------- builder card ---------- */
+  .builder{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
+    border-radius:26px;padding:30px;box-shadow:var(--shadow);margin-top:38px}
+  .step{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+  .step .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:800;
+    color:var(--gold-ink);background:linear-gradient(145deg,var(--gold),var(--gold2));flex:none}
+  .step h2{font-size:15px;margin:0;font-weight:700;letter-spacing:.01em}
+  .step span{color:var(--faint);font-size:13px;font-weight:500}
+  .block{margin-bottom:30px}.block:last-of-type{margin-bottom:6px}
+
+  .types{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .type{position:relative;cursor:pointer;border:1px solid var(--line2);border-radius:18px;padding:20px 14px 16px;
+    background:rgba(255,255,255,.02);text-align:left;color:var(--ink);font:inherit;transition:.25s;width:100%}
+  .type:hover{border-color:rgba(232,197,141,.4);transform:translateY(-2px)}
+  .type .ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:var(--gold);
+    background:rgba(232,197,141,.09);border:1px solid var(--line);margin-bottom:13px}
+  .type b{display:block;font-size:15.5px}
+  .type small{color:var(--faint);font-size:12.5px}
+  .type .tick{position:absolute;top:12px;right:12px;width:21px;height:21px;border-radius:50%;
+    border:1.5px solid var(--line2);display:grid;place-items:center;color:transparent;transition:.25s}
+  .type[aria-checked="true"]{border-color:var(--gold);background:linear-gradient(180deg,rgba(232,197,141,.13),rgba(232,197,141,.04));
+    box-shadow:0 10px 28px rgba(201,155,87,.16)}
+  .type[aria-checked="true"] .tick{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+
+  .extras{display:flex;flex-wrap:wrap;gap:10px}
+  .extra{cursor:pointer;border:1px solid var(--line2);background:rgba(255,255,255,.02);color:#e6dbc4;
+    border-radius:999px;padding:11px 18px;font:inherit;font-size:14px;font-weight:600;display:inline-flex;gap:8px;align-items:center;transition:.25s}
+  .extra svg{color:var(--faint);transition:.25s}
+  .extra:hover{border-color:rgba(232,197,141,.4)}
+  .extra[aria-pressed="true"]{background:linear-gradient(145deg,var(--gold),var(--gold2));color:var(--gold-ink);border-color:transparent}
+  .extra[aria-pressed="true"] svg{color:var(--gold-ink)}
+
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .field label{display:block;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+  .field input{width:100%;padding:15px 16px;border-radius:14px;border:1px solid var(--line2);
+    background:rgba(0,0,0,.28);color:var(--ink);font:inherit;font-size:16px;transition:.25s;color-scheme:dark}
+  .field input::placeholder{color:#6d6152}
+  .field input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(232,197,141,.15)}
+
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+  .btn{border:0;cursor:pointer;font:inherit;font-weight:700;border-radius:15px;padding:16px 26px;font-size:16px;
+    display:inline-flex;align-items:center;gap:9px;transition:.25s}
+  .btn.primary{flex:1;justify-content:center;color:var(--gold-ink);
+    background:linear-gradient(145deg,#f0d3a0,var(--gold) 45%,var(--gold2));
+    box-shadow:0 14px 32px rgba(201,155,87,.32)}
+  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 18px 38px rgba(201,155,87,.4)}
+  .btn.primary:active{transform:translateY(0) scale(.99)}
+  .btn.ghost{background:rgba(255,255,255,.04);color:var(--ink);border:1px solid var(--line2)}
+  .btn.ghost:hover{border-color:var(--line);transform:translateY(-2px)}
+
+  /* ---------- checklist sheet ---------- */
+  #out{display:none;margin-top:34px;background:linear-gradient(180deg,#fffdf6,var(--cream));color:var(--cream-ink);
+    border-radius:26px;padding:34px 34px 26px;box-shadow:var(--shadow);animation:rise .55s cubic-bezier(.2,.9,.25,1)}
+  @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  .sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;
+    border-bottom:1.5px solid #eadfc6;padding-bottom:20px}
+  .sheet-head .kicker{font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2)}
+  .sheet-head h2{font-family:"Fraunces",Georgia,serif;font-size:clamp(25px,5vw,33px);margin:7px 0 5px;font-weight:600;line-height:1.15}
+  .sheet-head .meta{color:#7c6f57;font-size:14px}
+  .progress-box{min-width:150px;text-align:right}
+  .progress-num{font-family:"Fraunces",Georgia,serif;font-size:30px;font-weight:600;line-height:1}
+  .progress-num small{font-size:15px;color:#9a8a6c}
+  .bar{height:7px;border-radius:99px;background:#eadfc6;margin-top:10px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,var(--gold2),var(--gold));transition:width .45s cubic-bezier(.2,.9,.25,1)}
+  .progress-label{font-size:12px;color:#9a8a6c;font-weight:600;margin-top:7px}
+  .section{margin-top:26px}
+  .section h3{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:800;letter-spacing:.16em;
+    text-transform:uppercase;color:#8a6d3b;margin:0 0 10px}
+  .section h3::after{content:"";flex:1;height:1px;background:#eadfc6}
+  .section h3 .count{letter-spacing:0;color:#b3a17e;font-weight:700}
+  .items{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .item label{display:flex;gap:12px;align-items:center;cursor:pointer;padding:12px 14px;border-radius:14px;
+    background:#fff;border:1px solid #efe5cf;font-size:14.5px;line-height:1.4;transition:.22s;min-height:52px}
+  .item label:hover{border-color:var(--gold);transform:translateY(-1px);box-shadow:0 6px 16px rgba(160,125,60,.12)}
+  .item input{position:absolute;opacity:0;pointer-events:none}
+  .box{width:23px;height:23px;border-radius:8px;border:2px solid #d8c69c;flex:none;display:grid;place-items:center;
+    color:#fff;transition:.22s;background:#fff}
+  .box svg{opacity:0;transform:scale(.4);transition:.22s cubic-bezier(.3,1.6,.5,1)}
+  .item input:checked + .box{background:linear-gradient(145deg,var(--gold),var(--gold2));border-color:transparent}
+  .item input:checked + .box svg{opacity:1;transform:scale(1)}
+  .item input:checked ~ .txt{color:#a4936f;text-decoration:line-through;text-decoration-color:var(--gold2)}
+  .item input:focus-visible + .box{box-shadow:0 0 0 4px rgba(232,197,141,.45)}
+  .sheet-foot{margin-top:28px;padding-top:18px;border-top:1.5px solid #eadfc6;color:#9a8a6c;font-size:13px;
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+  .how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
+  .how article{border:1px solid var(--line2);border-radius:20px;padding:24px;background:rgba(255,255,255,.02)}
+  .how .ic{color:var(--gold);margin-bottom:14px}
+  .how h3{margin:0 0 8px;font-size:15.5px}
+  .how p{margin:0;color:var(--muted);font-size:14px;line-height:1.65}
+  footer{text-align:center;color:var(--faint);font-size:13.5px;margin-top:48px;line-height:1.8}
+  footer a{color:var(--gold);text-decoration:none;font-weight:600}
+
+  #toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,80px);z-index:10;
+    background:#241d12;color:var(--ink);border:1px solid var(--line);border-radius:999px;
+    padding:13px 22px;font-size:14.5px;font-weight:600;box-shadow:var(--shadow);transition:.4s cubic-bezier(.2,.9,.25,1);
+    display:flex;gap:9px;align-items:center;max-width:92vw}
+  #toast.show{transform:translate(-50%,0)}
+  #toast svg{color:var(--gold);flex:none}
+
+  @media (max-width:720px){
+    main{padding:0 16px 56px}
+    .hero{padding:38px 0 26px}
+    .builder{padding:22px 18px;border-radius:22px}
+    .types{grid-template-columns:1fr 1fr}
+    .fields{grid-template-columns:1fr}
+    .items{grid-template-columns:1fr}
+    .how{grid-template-columns:1fr}
+    #out{padding:26px 20px 20px}
+    .progress-box{text-align:left}
+    .cta .btn{width:100%;justify-content:center}
+    .brand small{display:none}
+  }
+  @media print{
+    body{background:#fff}body::before{display:none}
+    nav,.hero,.builder,.how,footer,#toast{display:none!important}
+    main{padding:0;max-width:none}
+    #out{display:block!important;box-shadow:none;border-radius:0;animation:none}
+    .item label{break-inside:avoid}
+  }
 </style>
 </head>
 <body>
 <main>
-  <div style="text-align:center;padding:28px 0 6px">
-    <div style="font-size:52px">📸</div>
-    <h1 style="font-size:34px">Photoshoot Checklist</h1>
-    <p class="sub" style="font-size:18px">Never forget gear, shots, or backups on a shoot again.</p>
-    <p style="color:#cbd5e1">Wedding · Portrait · Product · Reel checklists in seconds — tick items off on your phone, copy to WhatsApp/Notes, or print. Free, no sign-up, works offline after load.</p>
-    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 6px">
-      <span style="background:#1e293b;border:1px solid #334155;border-radius:999px;padding:6px 12px">✅ 4 shoot types</span>
-      <span style="background:#1e293b;border:1px solid #334155;border-radius:999px;padding:6px 12px">🌧 Rain / 🌙 Night / ✈️ Travel extras</span>
-      <span style="background:#1e293b;border:1px solid #334155;border-radius:999px;padding:6px 12px">📋 Copy &amp; print</span>
-      <span style="background:#1e293b;border:1px solid #334155;border-radius:999px;padding:6px 12px">🇮🇳 English + Malayalam</span>
+  <nav>
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>
+      </span>
+      <span>Photoshoot Checklist<small>For photographers</small></span>
     </div>
-  </div>
+    <a class="gh" href="https://github.com/adwinshju-netizen/photoshoot-checklist">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+      GitHub
+    </a>
+  </nav>
 
-  <label for="type">Shoot type</label>
-  <select id="type">
-    <option value="wedding">Wedding (കല്യാണം)</option>
-    <option value="portrait">Portrait (പോർട്രെയ്റ്റ്)</option>
-    <option value="product">Product (പ്രോഡക്റ്റ്)</option>
-    <option value="reel">Reel / Video (റീൽ)</option>
-  </select>
+  <header class="hero">
+    <div class="aperture" aria-hidden="true">
+      <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <circle cx="50" cy="50" r="44" stroke-opacity=".45"/>
+        <path d="M50 6 L71 42 M88 28 L50 50 M94 62 L58 58 M72 90 L42 64 M28 92 L46 54 M8 60 L44 44 M16 22 L54 36"/>
+        <circle cx="50" cy="50" r="7" fill="currentColor" stroke="none"/>
+      </svg>
+    </div>
+    <span class="eyebrow">Free · No sign-up</span>
+    <h1>Never forget gear<br>or <em>shots</em> again.</h1>
+    <p class="sub">A ready checklist for every shoot — before leaving, at the venue, and before you head home. Tick items off on your phone, copy to WhatsApp, or print.</p>
+    <div class="chips">
+      <span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>4 shoot types</span>
+      <span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 15.5A8.5 8.5 0 1 1 8.5 4a7 7 0 0 0 11.5 11.5z"/></svg>Rain · Night · Travel extras</span>
+      <span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7.5A2.5 2.5 0 0 0 6 16h2"/></svg>Copy &amp; print</span>
+      <span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/></svg>English + Malayalam</span>
+    </div>
+  </header>
 
-  <label>Extras</label>
-  <div class="extras" id="extras">
-    <label><input type="checkbox" value="rain"> 🌧 Rain / monsoon</label>
-    <label><input type="checkbox" value="night"> 🌙 Night / low light</label>
-    <label><input type="checkbox" value="travel"> ✈️ Travel shoot</label>
-    <label><input type="checkbox" value="solo"> 🧍 Solo shooter</label>
-  </div>
+  <section class="builder" aria-label="Build your checklist">
+    <div class="block">
+      <div class="step"><span class="n">1</span><h2>Choose your shoot</h2><span>— pick one</span></div>
+      <div class="types" role="radiogroup" aria-label="Shoot type" id="types">
+        <button type="button" class="type" role="radio" aria-checked="true" data-type="wedding">
+          <span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+          <span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="14.5" r="5.5"/><circle cx="15" cy="14.5" r="5.5"/><path d="M12 4l-2.2 3h4.4L12 4z" stroke-linejoin="round"/></svg></span>
+          <b>Wedding</b><small>കല്യാണം</small>
+        </button>
+        <button type="button" class="type" role="radio" aria-checked="false" data-type="portrait">
+          <span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+          <span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg></span>
+          <b>Portrait</b><small>പോർട്രെയ്റ്റ്</small>
+        </button>
+        <button type="button" class="type" role="radio" aria-checked="false" data-type="product">
+          <span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+          <span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg></span>
+          <b>Product</b><small>പ്രോഡക്റ്റ്</small>
+        </button>
+        <button type="button" class="type" role="radio" aria-checked="false" data-type="reel">
+          <span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+          <span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10.5l5-3v9l-5-3"/></svg></span>
+          <b>Reel / Video</b><small>റീൽ / വീഡിയോ</small>
+        </button>
+      </div>
+    </div>
 
-  <label for="client">Client name (optional)</label>
-  <input type="text" id="client" placeholder="e.g. Anu &amp; Rahul">
-  <label for="date">Shoot date (optional)</label>
-  <input type="date" id="date">
+    <div class="block">
+      <div class="step"><span class="n">2</span><h2>Add extras</h2><span>— optional</span></div>
+      <div class="extras" id="extras">
+        <button type="button" class="extra" aria-pressed="false" data-extra="rain">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          Rain / monsoon</button>
+        <button type="button" class="extra" aria-pressed="false" data-extra="night">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          Night / low light</button>
+        <button type="button" class="extra" aria-pressed="false" data-extra="travel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          Travel shoot</button>
+        <button type="button" class="extra" aria-pressed="false" data-extra="solo">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          Solo shooter</button>
+      </div>
+    </div>
 
-  <button id="gen">Generate checklist</button>
-  <button id="copy" class="secondary" style="display:none">Copy as text</button>
-  <button id="print" class="secondary" style="display:none">Print</button>
+    <div class="block">
+      <div class="step"><span class="n">3</span><h2>Client details</h2><span>— optional</span></div>
+      <div class="fields">
+        <div class="field">
+          <label for="client">Client name</label>
+          <input type="text" id="client" placeholder="e.g. Anu &amp; Rahul" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="date">Shoot date</label>
+          <input type="date" id="date">
+        </div>
+      </div>
+    </div>
 
-  <div id="out"></div>
-  <footer>Built by a Kerala wedding photographer. Open source (MIT) — <a href="https://github.com/adwinshju-netizen/photoshoot-checklist" style="color:#38bdf8">GitHub</a></footer>
+    <div class="cta">
+      <button type="button" class="btn primary" id="gen">
+        Generate my checklist
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg>
+      </button>
+      <button type="button" class="btn ghost" id="copy" style="display:none">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7.5A2.5 2.5 0 0 0 6 16h2"/></svg>
+        Copy as text</button>
+      <button type="button" class="btn ghost" id="print" style="display:none">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 8V3.5h10V8M7 17H4.5v-6.5A1.5 1.5 0 0 1 6 9h12a1.5 1.5 0 0 1 1.5 1.5V17H17M7 14h10v6.5H7z"/></svg>
+        Print</button>
+    </div>
+  </section>
+
+  <section id="out" aria-live="polite"></section>
+
+  <section class="how">
+    <article>
+      <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></div>
+      <h3>Built for real shoots</h3>
+      <p>Gear, shots and backups — organised before leaving, at the venue, and before heading home.</p>
+    </article>
+    <article>
+      <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.8h3"/></svg></div>
+      <h3>Tick off on your phone</h3>
+      <p>Big tap targets and a live progress bar, made for one-handed use between shots.</p>
+    </article>
+    <article>
+      <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.8-3 8.4-7 10-4-1.6-7-5.2-7-10V6l7-3z"/><path d="M9 12l2.2 2.2L15.5 10" stroke-linecap="round"/></svg></div>
+      <h3>Free &amp; open source</h3>
+      <p>No sign-up, no tracking, works offline after load. MIT licensed on GitHub.</p>
+    </article>
+  </section>
+
+  <footer>
+    Built by a wedding photographer in Kerala, India.<br>
+    Open source (MIT) — <a href="https://github.com/adwinshju-netizen/photoshoot-checklist">github.com/adwinshju-netizen/photoshoot-checklist</a>
+  </footer>
 </main>
+
+<div id="toast" role="status">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+  <span id="toast-text">Copied!</span>
+</div>
+
 <script src="checklist.js"></script>
 <script>
-  var current = null;
-  function esc(s){return s.replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-  document.getElementById("gen").onclick = function () {
-    var type = document.getElementById("type").value;
-    var extras = Array.from(document.querySelectorAll("#extras input:checked")).map(function(i){return i.value});
-    var client = document.getElementById("client").value.trim();
-    var date = document.getElementById("date").value;
-    current = PhotoshootChecklist.generate(type, extras);
-    var html = "<h2>" + esc(current.label) + " Photoshoot Checklist" + (client ? " — " + esc(client) : "") + (date ? " (" + esc(date) + ")" : "") + "</h2>";
-    html += "<p>" + current.total + " items</p>";
-    Object.keys(current.sections).forEach(function (name) {
-      html += "<h3>" + esc(name) + "</h3><ul>";
-      current.sections[name].forEach(function (item) {
-        html += '<li><label><input type="checkbox" onchange="this.parentNode.classList.toggle(\'done\',this.checked)"> ' + esc(item) + "</label></li>";
-      });
-      html += "</ul>";
+  var current = null, selectedType = "wedding";
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function $(id){return document.getElementById(id)}
+
+  document.querySelectorAll("#types .type").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll("#types .type").forEach(function(b){b.setAttribute("aria-checked","false")});
+      btn.setAttribute("aria-checked","true");
+      selectedType = btn.getAttribute("data-type");
     });
-    var out = document.getElementById("out");
+  });
+  document.querySelectorAll("#extras .extra").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      btn.setAttribute("aria-pressed", btn.getAttribute("aria-pressed") === "true" ? "false" : "true");
+    });
+  });
+
+  function prettyDate(v){
+    if(!v) return "";
+    var d = new Date(v + "T00:00:00");
+    return isNaN(d) ? v : d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
+  }
+  function updateProgress(){
+    if(!current) return;
+    var boxes = document.querySelectorAll("#out .item input");
+    var done = document.querySelectorAll("#out .item input:checked").length;
+    $("pnum").innerHTML = done + ' <small>/ ' + boxes.length + "</small>";
+    $("pbar").style.width = (boxes.length ? Math.round(done/boxes.length*100) : 0) + "%";
+    $("plabel").textContent = done === boxes.length ? "All packed. Have a great shoot!" :
+      done === 0 ? "Tap items as you pack" : (boxes.length-done) + " items to go";
+  }
+
+  $("gen").addEventListener("click", function(){
+    var extras = Array.from(document.querySelectorAll('#extras .extra[aria-pressed="true"]'))
+      .map(function(b){return b.getAttribute("data-extra")});
+    var client = $("client").value.trim(), date = $("date").value;
+    current = PhotoshootChecklist.generate(selectedType, extras);
+
+    var meta = [];
+    if(client) meta.push(esc(client));
+    if(date) meta.push(esc(prettyDate(date)));
+    meta.push(current.total + " items");
+
+    var html = '<div class="sheet-head"><div>' +
+      '<div class="kicker">' + esc(current.labelMl) + ' · Shoot checklist</div>' +
+      "<h2>" + esc(current.label) + " Photoshoot</h2>" +
+      '<div class="meta">' + meta.join(" &nbsp;·&nbsp; ") + "</div></div>" +
+      '<div class="progress-box"><div class="progress-num" id="pnum">0 <small>/ ' + current.total + '</small></div>' +
+      '<div class="bar"><i id="pbar"></i></div><div class="progress-label" id="plabel">Tap items as you pack</div></div></div>';
+
+    Object.keys(current.sections).forEach(function(name){
+      var items = current.sections[name];
+      html += '<div class="section"><h3>' + esc(name) + ' <span class="count">' + items.length + "</span></h3><ul class=\"items\">";
+      items.forEach(function(item){
+        html += '<li class="item"><label><input type="checkbox">' +
+          '<span class="box"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>' +
+          '<span class="txt">' + esc(item) + "</span></label></li>";
+      });
+      html += "</ul></div>";
+    });
+    html += '<div class="sheet-foot"><span>Photoshoot Checklist — free &amp; open source</span><span>' +
+      esc(current.label) + (client ? " · " + esc(client) : "") + "</span></div>";
+
+    var out = $("out");
     out.innerHTML = html; out.style.display = "block";
-    document.getElementById("copy").style.display = "";
-    document.getElementById("print").style.display = "";
-    out.scrollIntoView({behavior:"smooth"});
-  };
-  document.getElementById("copy").onclick = function () {
-    if (!current) return;
-    var text = PhotoshootChecklist.toText(current, document.getElementById("client").value.trim(), document.getElementById("date").value);
-    navigator.clipboard.writeText(text).then(function(){ alert("Copied! Paste it into WhatsApp / Notes."); });
-  };
-  document.getElementById("print").onclick = function(){ window.print(); };
-  if (location.search.indexOf("demo=1") !== -1) {
-    document.querySelector('#extras input[value="rain"]').checked = true;
-    document.getElementById("client").value = "Anu & Rahul";
-    document.getElementById("gen").click();
+    out.querySelectorAll(".item input").forEach(function(b){ b.addEventListener("change", updateProgress); });
+    updateProgress();
+    $("copy").style.display = ""; $("print").style.display = "";
+    out.scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  var toastTimer;
+  function toast(msg){
+    $("toast-text").textContent = msg;
+    $("toast").classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){$("toast").classList.remove("show")}, 2600);
+  }
+  $("copy").addEventListener("click", function(){
+    if(!current) return;
+    var text = PhotoshootChecklist.toText(current, $("client").value.trim(), $("date").value);
+    function done(){ toast("Copied — paste into WhatsApp / Notes"); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); done(); }catch(e){ toast("Copy failed — use Print instead"); }
+      ta.remove();
+    }
+  });
+  $("print").addEventListener("click", function(){ window.print(); });
+
+  if(location.search.indexOf("demo=1") !== -1){
+    document.querySelector('#extras .extra[data-extra="rain"]').click();
+    $("client").value = "Anu & Rahul";
+    $("gen").click();
+    window.scrollTo(0,0);
   }
 </script>
 </body>

@@ -12,6 +12,8 @@ or print it.
 ![Landing page](screenshots/landing.png)
 ![Generated wedding checklist](screenshots/checklist-demo.png)
 
+<p align="center"><img src="screenshots/mobile.png" alt="Mobile view" width="300"></p>
+
 Built by a wedding photographer in Kerala, India — labels include Malayalam
 (കല്യാണം · പോർട്രെയ്റ്റ് · പ്രോഡക്റ്റ് · റീൽ) alongside English.
 

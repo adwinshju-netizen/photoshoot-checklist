@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photoshoot Checklist Generator — Wedding, Portrait, Product, Reel</title>
+<meta name="description" content="Free photoshoot checklist generator for photographers. Wedding, portrait, product and reel shoots with rain, night, travel and solo extras. Copy or print in seconds.">
+<style>
+  body{font-family:system-ui,-apple-system,sans-serif;margin:0;background:#0f172a;color:#e2e8f0}
+  main{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+  h1{font-size:28px;margin:8px 0 4px} p.sub{color:#94a3b8;margin:0 0 20px}
+  label{display:block;margin:14px 0 6px;font-weight:600}
+  select,input[type=text],input[type=date]{width:100%;padding:12px;border-radius:10px;border:1px solid #334155;background:#1e293b;color:#e2e8f0;font-size:16px;box-sizing:border-box}
+  .extras{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .extras label{display:flex;gap:6px;align-items:center;background:#1e293b;border:1px solid #334155;padding:8px 12px;border-radius:999px;margin:0;font-weight:500;cursor:pointer}
+  button{background:#0ea5e9;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;margin:18px 8px 0 0}
+  button.secondary{background:#334155}
+  #out{background:#fff;color:#111;border-radius:14px;padding:20px;margin-top:22px;display:none}
+  #out h2{margin:0 0 4px;font-size:20px} #out h3{margin:16px 0 6px}
+  #out ul{list-style:none;padding:0;margin:0} #out li{padding:5px 0;border-bottom:1px solid #eee}
+  #out li label{display:flex;gap:10px;align-items:center;margin:0;font-weight:400;cursor:pointer}
+  .done{text-decoration:line-through;color:#888}
+  footer{color:#64748b;font-size:13px;margin-top:28px}
+  @media print{body{background:#fff}main>*:not(#out){display:none}#out{display:block!important;box-shadow:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>📸 Photoshoot Checklist Generator</h1>
+  <p class="sub">Wedding · Portrait · Product · Reel — tick items off, copy as text, or print. Free, no sign-up.</p>
+
+  <label for="type">Shoot type</label>
+  <select id="type">
+    <option value="wedding">Wedding (കല്യാണം)</option>
+    <option value="portrait">Portrait (പോർട്രെയ്റ്റ്)</option>
+    <option value="product">Product (പ്രോഡക്റ്റ്)</option>
+    <option value="reel">Reel / Video (റീൽ)</option>
+  </select>
+
+  <label>Extras</label>
+  <div class="extras" id="extras">
+    <label><input type="checkbox" value="rain"> 🌧 Rain / monsoon</label>
+    <label><input type="checkbox" value="night"> 🌙 Night / low light</label>
+    <label><input type="checkbox" value="travel"> ✈️ Travel shoot</label>
+    <label><input type="checkbox" value="solo"> 🧍 Solo shooter</label>
+  </div>
+
+  <label for="client">Client name (optional)</label>
+  <input type="text" id="client" placeholder="e.g. Anu &amp; Rahul">
+  <label for="date">Shoot date (optional)</label>
+  <input type="date" id="date">
+
+  <button id="gen">Generate checklist</button>
+  <button id="copy" class="secondary" style="display:none">Copy as text</button>
+  <button id="print" class="secondary" style="display:none">Print</button>
+
+  <div id="out"></div>
+  <footer>Built by a Kerala wedding photographer. Open source (MIT) — <a href="https://github.com/adwinshju-netizen/photoshoot-checklist" style="color:#38bdf8">GitHub</a></footer>
+</main>
+<script src="checklist.js"></script>
+<script>
+  var current = null;
+  function esc(s){return s.replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  document.getElementById("gen").onclick = function () {
+    var type = document.getElementById("type").value;
+    var extras = Array.from(document.querySelectorAll("#extras input:checked")).map(function(i){return i.value});
+    var client = document.getElementById("client").value.trim();
+    var date = document.getElementById("date").value;
+    current = PhotoshootChecklist.generate(type, extras);
+    var html = "<h2>" + esc(current.label) + " Photoshoot Checklist" + (client ? " — " + esc(client) : "") + (date ? " (" + esc(date) + ")" : "") + "</h2>";
+    html += "<p>" + current.total + " items</p>";
+    Object.keys(current.sections).forEach(function (name) {
+      html += "<h3>" + esc(name) + "</h3><ul>";
+      current.sections[name].forEach(function (item) {
+        html += '<li><label><input type="checkbox" onchange="this.parentNode.classList.toggle(\'done\',this.checked)"> ' + esc(item) + "</label></li>";
+      });
+      html += "</ul>";
+    });
+    var out = document.getElementById("out");
+    out.innerHTML = html; out.style.display = "block";
+    document.getElementById("copy").style.display = "";
+    document.getElementById("print").style.display = "";
+    out.scrollIntoView({behavior:"smooth"});
+  };
+  document.getElementById("copy").onclick = function () {
+    if (!current) return;
+    var text = PhotoshootChecklist.toText(current, document.getElementById("client").value.trim(), document.getElementById("date").value);
+    navigator.clipboard.writeText(text).then(function(){ alert("Copied! Paste it into WhatsApp / Notes."); });
+  };
+  document.getElementById("print").onclick = function(){ window.print(); };
+</script>
+</body>
+</html>

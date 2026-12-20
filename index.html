@@ -26,8 +26,18 @@
 </head>
 <body>
 <main>
-  <h1>📸 Photoshoot Checklist Generator</h1>
-  <p class="sub">Wedding · Portrait · Product · Reel — tick items off, copy as text, or print. Free, no sign-up.</p>
+  <div style="text-align:center;padding:28px 0 6px">
+    <div style="font-size:52px">📸</div>
+    <h1 style="font-size:34px">Photoshoot Checklist</h1>
+    <p class="sub" style="font-size:18px">Never forget gear, shots, or backups on a shoot again.</p>
+    <p style="color:#cbd5e1">Wedding · Portrait · Product · Reel checklists in seconds — tick items off on your phone, copy to WhatsApp/Notes, or print. Free, no sign-up, works offline after load.</p>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 6px">
+      <span style="background:#1e293b;border:1px solid #334155;border-radius:999px;padding:6px 12px">✅ 4 shoot types</span>
+      <span style="background:#1e293b;border:1px solid #334155;border-radius:999px;padding:6px 12px">🌧 Rain / 🌙 Night / ✈️ Travel extras</span>
+      <span style="background:#1e293b;border:1px solid #334155;border-radius:999px;padding:6px 12px">📋 Copy &amp; print</span>
+      <span style="background:#1e293b;border:1px solid #334155;border-radius:999px;padding:6px 12px">🇮🇳 English + Malayalam</span>
+    </div>
+  </div>
 
   <label for="type">Shoot type</label>
   <select id="type">
@@ -88,6 +98,11 @@
     navigator.clipboard.writeText(text).then(function(){ alert("Copied! Paste it into WhatsApp / Notes."); });
   };
   document.getElementById("print").onclick = function(){ window.print(); };
+  if (location.search.indexOf("demo=1") !== -1) {
+    document.querySelector('#extras input[value="rain"]').checked = true;
+    document.getElementById("client").value = "Anu & Rahul";
+    document.getElementById("gen").click();
+  }
 </script>
 </body>
 </html>

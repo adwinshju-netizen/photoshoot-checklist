@@ -1,10 +1,16 @@
-# 📸 Photoshoot Checklist Generator
+# 📸 Photoshoot Checklist
 
-Free checklist generator for photographers — wedding, portrait, product and
-reel/video shoots, with rain, night, travel and solo-shooter extras.
-Tick items off on your phone, copy the list as text (WhatsApp/Notes), or print it.
+**Never forget gear or shots on a photoshoot again.**
 
-**Live demo:** https://adwinshju-netizen.github.io/photoshoot-checklist/
+Free, no-sign-up checklist generator for photographers — wedding, portrait,
+product and reel/video shoots, with rain, night, travel and solo-shooter
+extras. Tick items off on your phone, copy the list as text (WhatsApp/Notes),
+or print it.
+
+**👉 Try it now (live demo):** https://adwinshju-netizen.github.io/photoshoot-checklist/
+
+![Landing page](screenshots/landing.png)
+![Generated wedding checklist](screenshots/checklist-demo.png)
 
 Built by a wedding photographer in Kerala, India — labels include Malayalam
 (കല്യാണം · പോർട്രെയ്റ്റ് · പ്രോഡക്റ്റ് · റീൽ) alongside English.
